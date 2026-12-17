@@ -1,0 +1,141 @@
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background: #ffc52e;
+    color: #12375c;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo h3 {
+    font-size: 16px;
+}
+
+.logo small {
+    font-size: 9px;
+    color: #ddd;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+nav {
+    background: #12375c;
+    color: white;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+header {
+    background: linear-gradient(#12375ccc, #12375ccc),
+                url("college.png");
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: white;
+    padding: 90px 10px;
+}
+
+header p {
+    margin: 15px;
+}
+
+button {
+    background: #ffc52e;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+section {
+    text-align: center;
+    padding: 35px 8%;
+    background: #f0f5fa;
+}
+
+.courses {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    flex: 1;
+    border-bottom: 3px solid orange;
+    border-radius: 5px;
+}
+
+.card p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.admission form {
+    background: white;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 20px;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+}
+
+form button {
+    width: 100%;
+    background: #12375c;
+    color: white;
+    margin-top: 15px;
+}
+
+footer {
+    background: #12375c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+@media(max-width: 600px) {
+    nav, .courses {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
