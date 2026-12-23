@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <style>
+        body{
+            background-color:  #D3EEFF;
+        }
+        .main-card {
+            max-width: 750px;
+            margin: 70px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 5px 15px lightgray;
+        }
+
+        #counter {
+            background-color: #e9ecef;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 15px;
+            font-size: 80px;
+            font-weight: bold;
+            text-align: center;
+            color: black;
+        }
+
+        .btn {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card main-card">
+
+            <div class="card-body">
+
+                <h1 class="text-center fw-bold">Counter Application</h1>
+                <!--important-->
+                <div id="counter">0</div>
+                <div class="row justify-content-center g-3">
+
+                    <div class="col-auto">
+                        <button class="btn-solid theme-danger" onclick="decrementCounter()">− Decrement</button>
+                    </div>
+
+                    <div class="col-auto">
+                        <button class="btn-solid theme-success" onclick="incrementCounter()"> + Increment</button>
+                    </div>
+
+                    <div class="col-auto">
+                        <button class="btn-solid theme-secondary" onclick="resetCounter()"> =>Reset</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function updateCardValues() {
+        const counter = document.getElementById("counter");
+        const currentValue = parseInt(counter.innerText);
+
+        const positiveCard = document.getElementById("positiveCard");
+        const negativeCard = document.getElementById("negativeCard");
+        const zeroCard = document.getElementById("zeroCard");
+
+        if (currentValue > 0) {
+            positiveCard.innerText = currentValue;
+            negativeCard.innerText = "";
+            zeroCard.innerText = "";
+        } else if (currentValue < 0) {
+            positiveCard.innerText = "";
+            negativeCard.innerText = currentValue;
+            zeroCard.innerText = "";
+        } else {
+            positiveCard.innerText = "";
+            negativeCard.innerText = "";
+            zeroCard.innerText = currentValue;
+        }
+    }
+    function decrementCounter()
+    {
+        const counter = document.getElementById("counter");
+        let currentValue = parseInt(counter.innerText);
+        currentValue--;
+        counter.innerText = currentValue;
+        updateCardValues();
+    }
+    function incrementCounter()
+    {
+        const counter = document.getElementById("counter");
+        let currentValue = parseInt(counter.innerText);
+        currentValue++;
+        counter.innerText = currentValue;
+        updateCardValues();
+    }
+    function resetCounter()
+    { 
+        const counter = document.getElementById("counter");
+        counter.innerText = 0;
+        updateCardValues();
+    }
+    
+</script>
+
+<div class="container mt-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h1 id="positiveCard" style="color: green;">0</h1>
+                    <div class="card-text">(Positive Value)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h1 id="negativeCard" style="color: red;">0</h1>
+                    <div class="card-text">(Negative Value)</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h1 id="zeroCard" style="color: gray;">0</h1>
+                        <div class="card-text">(Zero Value)</div>
+                    </div>
+                </div>
+            </div>
+
+    </div>
+</div>
+</body>
+</html>
